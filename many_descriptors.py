@@ -12,9 +12,6 @@ import pandas as pd
 
 import torch
 
-from PaDEL_pywrapper import PaDEL
-from PaDEL_pywrapper.descriptor import FMF, RingCount, MLFER, Autocorrelation, EStateAtomType, ExtendedTopochemicalAtom, HBondDonorCount
-
 from rdkit.Chem import EditableMol, Conformer
 from rdkit import Chem
 import pubchempy as pcp
@@ -32,7 +29,6 @@ descriptors_selection_thresholds = {
     'default' : [0.3, 0.001, 0.9, 0.5],
     'a': [0.3, 0.001, 0.9, 0.3],
 }
-
 
 def check_compound(compound, graph):
     '''Check if the compound matches the graph data'''
@@ -231,7 +227,7 @@ for target in graph_targets:
     descriptor_names = [name for i, name in enumerate(descriptor_names) if i not in to_remove]
     print(f"After removing descriptors with correlation more than {threshold_self_corr} within themselves, {graph_descriptors.shape[1]} descriptors remain")
     # Remove descriptors too weakly correlated to target
-    target_values = np.array([graph.to_dict()[target_name].item() for graph in graphs])
+    target_values = np.array([graph.to_dict()[target_name].item() for graph in processed_graphs])
     corr_with_target = np.array([np.corrcoef(graph_descriptors[:,i], target_values)[0,1] for i in range(graph_descriptors.shape[1])])
     to_keep = np.abs(corr_with_target) > threshold_target_corr
     graph_descriptors = graph_descriptors[:, to_keep]
