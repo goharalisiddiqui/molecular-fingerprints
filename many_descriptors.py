@@ -244,8 +244,8 @@ for target in graph_targets:
         shutil.rmtree(save_path)       
     os.makedirs(save_path)
 
-    for i in range(len(graphs)):
-        graph = graphs[i]
+    for i in range(len(processed_graphs)):
+        graph = processed_graphs[i]
         descriptors = graph_descriptors[i].tolist()
         graph['descriptors'] = descriptors
 
@@ -281,7 +281,7 @@ for target in graph_targets:
         solvent_descriptors = solvent_descriptors[:, selected_descriptor_idx]
         solvent_descriptor_names = [solvent_descriptor_names[i] for i in selected_descriptor_idx]
 
-        print(f"Final number of descriptors for solvent with target {target_name}: {graph_descriptors.shape[1]}")
+        print(f"Final number of descriptors for solvent with target {target_name}: {solvent_descriptors.shape[1]}")
         
         if not os.path.exists(solvent_output_path):
             os.makedirs(solvent_output_path)
